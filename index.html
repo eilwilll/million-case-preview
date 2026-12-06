@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -32,77 +31,351 @@
       margin: 0;
       min-height: 100vh;
       background: #090b0d;
-      color: #eee;
+      color: #f1f3f5;
       font-family: Arial, sans-serif;
       display: grid;
       place-items: center;
       padding: 24px;
     }
 
-    main {
-      width: min(900px, 100%);
-      text-align: center;
+    .shell {
+      width: min(860px, 100%);
+      background: #0f1317;
+      border: 1px solid #262d35;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    img {
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #222830;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #9aa4b0;
+    }
+
+    .hero-img {
       display: block;
       width: 100%;
       height: auto;
       border: 1px solid #343a40;
       border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      margin: 0 0 12px;
     }
 
     h1 {
-      font-size: clamp(22px, 4vw, 38px);
+      font-size: clamp(22px, 4vw, 34px);
       direction: ltr;
-      margin: 28px 0 12px;
+      text-align: center;
     }
 
     p {
-      color: #b8bec5;
-      line-height: 1.9;
-      margin-bottom: 24px;
+      color: #c5ccd4;
+      line-height: 1.85;
+      margin: 0 0 16px;
     }
 
-    a {
-      display: inline-block;
-      background: #a51d27;
-      color: white;
-      text-decoration: none;
-      padding: 14px 26px;
-      border-radius: 5px;
+    .clue-box {
+      background: #090c0f;
+      border: 1px solid #29323c;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .clue-title {
       font-weight: bold;
+      color: #ff6b75;
+      margin-bottom: 8px;
+      font-size: 14px;
     }
 
-    small {
-      display: block;
-      color: #777;
-      margin-top: 24px;
+    .formula {
       direction: ltr;
+      text-align: left;
+      font-family: Consolas, monospace;
+      background: #141a20;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: #7ee787;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    button, a.btn {
+      background: #a51d27;
+      color: #fff;
+      border: none;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button.secondary {
+      background: #1d242c;
+      border: 1px solid #343f4b;
+      color: #dce2e8;
+    }
+
+    input.code-input {
+      width: 180px;
+      padding: 12px;
+      font-size: 22px;
+      letter-spacing: 8px;
+      text-align: center;
+      direction: ltr;
+      background: #090c0f;
+      color: #7ee787;
+      border: 1px solid #3c4856;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+    }
+
+    .alert-banner {
+      background: #2b0d12;
+      border: 1px solid #d92638;
+      color: #ffe0e3;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .hint-box {
+      display: none;
+      background: #131b24;
+      border: 1px solid #2b3d52;
+      color: #b7d2f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid #343a40;
+      margin-top: 10px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #20262e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #8b949e;
+      direction: ltr;
+    }
+
+    .sig-name {
+      color: #9f1239;
+      font-weight: bold;
     }
   </style>
 </head>
 
 <body>
-  <main>
-    <img
-      src="https://eilwilll.github.io/million-case-preview/preview.jpg"
-      alt="THE MILLION CASE"
-    >
+  <div class="shell">
+    <div class="topbar">
+      <span>THE MILLION CASE // PUZZLE MODE</span>
+      <span id="statusText">المرحلة 1 من 3 — جمع الأدلة</span>
+    </div>
 
-    <h1>THE MILLION CASE</h1>
+    <div id="stageContainer">
+      <img
+        src="https://eilwilll.github.io/million-case-preview/preview.jpg"
+        alt="THE MILLION CASE"
+        class="hero-img"
+      >
 
-    <p>
-      تم رصد إشارة غامضة من مصدر غير معروف.
-      <br>
-      هل أنت مستعد لبدء التحقيق؟
-    </p>
+      <h1>THE MILLION CASE</h1>
 
-    <a href="https://eilwilll.github.io/">
-      ابدأ التحقيق
-    </a>
+      <p style="text-align: center;">
+        تم رصد إشارة غامضة من مصدر غير معروف.
+        <br>
+        هذه النسخة تحتوي لغزاً مركباً لفتح ملف <strong dir="ltr">1000000_FINAL</strong>.
+      </p>
 
-    <small>LAST TRANSMISSION · PROJECT FILE</small>
-  </main>
+      <div class="actions">
+        <button type="button" onclick="renderCluesStage()">ابدأ فك اللغز</button>
+        <a href="https://eilwilll.github.io/" class="btn secondary">النسخة الكاملة</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>LAST TRANSMISSION · 1,000,000 MILESTONE</span>
+      <span>Made by <span class="sig-name">إيلين</span></span>
+    </footer>
+  </div>
+
+  <script>
+    const CORRECT_CODE = '7629';
+    let hintStep = 0;
+
+    function playTone(type = 'alert') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = type === 'success' ? [523.25, 659.25, 783.99] : [360, 220, 180];
+
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'success' ? 'sine' : 'sawtooth';
+          const t0 = now + i * 0.12;
+          const t1 = t0 + 0.16;
+          osc.frequency.setValueAtTime(f, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.15, t0 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t1);
+        });
+      } catch (e) {}
+    }
+
+    function renderCluesStage() {
+      document.getElementById('statusText').textContent = 'المرحلة 1 من 3 — مفاتيح اللغز';
+      document.getElementById('stageContainer').innerHTML = `
+        <h2>المفاتيح المشفّرة لفتح الملف</h2>
+        <p>الرمز مكوّن من <strong>4 أرقام</strong> من اليسار إلى اليمين:</p>
+
+        <div class="clue-box">
+          <div class="clue-title">المفتاح الأول (الرقمان 1 و 2): نظام المعادلات</div>
+          <p>أوجد قيمة <strong>X</strong> ثم قيمة <strong>Y</strong> من المعادلتين التاليتين (الرقم الأول = X، والرقم الثاني = Y):</p>
+          <div class="formula">
+            X + Y = 13<br>
+            2X - Y = 8
+          </div>
+        </div>
+
+        <div class="clue-box">
+          <div class="clue-title">المفتاح الثاني (الرقمان 3 و 4): ساعة الإشارة</div>
+          <p>بدأت الإشارة عند <strong>14</strong> دقيقة، وأُضيف إليها <strong>207</strong> دقائق ليصبح المجموع <strong>221</strong> دقيقة. اقسم <strong>221</strong> على <strong>74</strong>: خارج القسمة الصحيح هو الرقم الثالث، ومجموع رقمي الباقي ناقص <strong>1</strong> هو الرقم الرابع.</p>
+          <div class="formula">
+            14 + 207 = 221  |  221 / 74 = 2 (rem 73)
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" onclick="renderUnlockStage()">الانتقال إلى قفل فك التشفير ←</button>
+        </div>
+      `;
+    }
+
+    function renderUnlockStage() {
+      document.getElementById('statusText').textContent = 'المرحلة 2 من 3 — فك التشفير';
+      document.getElementById('stageContainer').innerHTML = `
+        <h2>إدخال رمز الملف 1000000_FINAL</h2>
+        <p>أدخل الرمز المكون من 4 أرقام. أي محاولة خاطئة ستشغّل المقطع مع إشعار تنبيه.</p>
+
+        <div style="text-align: center; margin: 18px 0;">
+          <input id="puzzleInput" class="code-input" type="tel" maxlength="4" placeholder="----" />
+        </div>
+
+        <div class="actions">
+          <button type="button" onclick="checkPuzzleCode()">تحقق من الرمز</button>
+          <button type="button" class="secondary" onclick="showNextHint()">تلميح</button>
+          <button type="button" class="secondary" onclick="renderCluesStage()">مراجعة المفاتيح</button>
+        </div>
+
+        <div id="puzzleHint" class="hint-box"></div>
+      `;
+    }
+
+    function showNextHint() {
+      hintStep++;
+      const hintEl = document.getElementById('puzzleHint');
+      hintEl.style.display = 'block';
+
+      if (hintStep === 1) {
+        hintEl.textContent = 'تلميح 1: اجمع المعادلتين (X + Y) + (2X - Y) لتحصل على 3X = 21.';
+      } else if (hintStep === 2) {
+        hintEl.textContent = 'تلميح 2: 221 ÷ 74 يعطي 2 والباقي 73؛ اجمع 7 + 3 ثم اطرح 1.';
+      } else {
+        hintEl.textContent = 'تلميح 3: X = 7 و Y = 6، والرقمان الأخيران هما 2 و 9.';
+      }
+    }
+
+    function checkPuzzleCode() {
+      const input = document.getElementById('puzzleInput');
+      const val = (input.value || '').trim();
+
+      if (val === CORRECT_CODE) {
+        playTone('success');
+        renderFinalStage();
+      } else {
+        playTone('alert');
+        renderWrongAttemptVideo(val);
+      }
+    }
+
+    function renderWrongAttemptVideo(enteredCode) {
+      document.getElementById('statusText').textContent = 'تنبيه // محاولة غير صحيحة';
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="alert-banner">
+          <strong>انتبه زين!</strong> الرمز (${enteredCode || 'فارغ'}) ما فتح الملف. ركّز في المفاتيح وحاول مرة ثانية.
+        </div>
+
+        <video controls autoplay playsinline>
+          <source src="./abu-suhail-horror.mp4" type="video/mp4">
+        </video>
+
+        <div class="actions">
+          <button type="button" onclick="renderUnlockStage()">إعادة إدخال الرمز</button>
+          <button type="button" class="secondary" onclick="renderCluesStage()">العودة للمفاتيح</button>
+        </div>
+      `;
+    }
+
+    function renderFinalStage() {
+      document.getElementById('statusText').textContent = 'المرحلة 3 من 3 — تم كشف الملف (1,000,000)';
+      document.getElementById('stageContainer').innerHTML = `
+        <div class="alert-banner" style="background: #0e291b; border-color: #2ea043; color: #aff5b4;">
+          <strong>تم فك التشفير!</strong> فتحت ملف 1000000_FINAL بنجاح.
+        </div>
+
+        <video controls autoplay playsinline>
+          <source src="./abu-suhail-horror.mp4" type="video/mp4">
+        </video>
+
+        <div class="clue-box" style="text-align: center; margin-top: 18px;">
+          <h2 style="color: #fff;">1,000,000 — CASE CLOSED</h2>
+          <p>تم كشف الخيوط وإغلاق الملف. أول مليونية من ملايين قادمة، ومنها للأعلى دائماً.</p>
+          <p style="font-weight: bold; color: #fff;">Your first million — and so well deserved! </p>
+        </div>
+      `;
+    }
+  </script>
 </body>
 </html>
